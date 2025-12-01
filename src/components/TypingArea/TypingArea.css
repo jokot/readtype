@@ -1,0 +1,187 @@
+.typing-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+}
+
+.stats {
+    display: flex;
+    gap: 2rem;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.word-display {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: var(--sub-color);
+    position: relative;
+    user-select: none;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    min-height: 150px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.word {
+    position: relative;
+    padding: 0 2px;
+    border-radius: 4px;
+}
+
+.word.active {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.char {
+    position: relative;
+}
+
+.char.correct {
+    color: var(--text-color);
+}
+
+.char.incorrect {
+    color: var(--error-color);
+}
+
+.char.active.cursor-line::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--caret-color);
+    animation: blink 1s infinite;
+}
+
+.char.active.cursor-underscore::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background-color: var(--caret-color);
+    animation: blink 1s infinite;
+}
+
+.char.active.cursor-block::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--caret-color);
+    opacity: 0.5;
+    animation: blink 1s infinite;
+}
+
+.char.active.cursor-none::after {
+    display: none;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+.hidden-input {
+    position: absolute;
+    opacity: 0;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.restart-btn {
+    margin-top: 2rem;
+    background-color: var(--sub-color);
+    color: var(--bg-color);
+    border: none;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    font-weight: 600;
+}
+
+.restart-btn:hover {
+    background-color: var(--primary-color);
+}
+
+.restart-btn:active {
+    transform: scale(0.98);
+}
+
+.result-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+}
+
+.result-card {
+    background-color: var(--bg-color);
+    padding: 3rem;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--sub-color);
+}
+
+.result-card h2 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+.result-stats {
+    display: flex;
+    gap: 3rem;
+    margin: 2rem 0;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.stat-label {
+    color: var(--sub-color);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}

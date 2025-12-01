@@ -1,0 +1,54 @@
+.test-config-container {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--sub-color);
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.config-group {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.config-btn {
+    background: none;
+    border: none;
+    color: var(--sub-color);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 0.5rem;
+    transition: color 0.2s;
+    font-family: inherit;
+}
+
+.config-btn:hover,
+.config-btn.active {
+    color: var(--primary-color);
+}
+
+.divider {
+    width: 1px;
+    height: 20px;
+    background-color: var(--sub-color);
+    opacity: 0.3;
+}
+
+.custom-text-input-small {
+    width: 100%;
+    max-width: 400px;
+    height: 60px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--sub-color);
+    color: var(--text-color);
+    padding: 0.5rem;
+    border-radius: 4px;
+    resize: vertical;
+    font-family: inherit;
+}
